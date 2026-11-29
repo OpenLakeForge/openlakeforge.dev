@@ -154,7 +154,6 @@ export const fit = {
   ],
   notYet: [
     "Streaming workloads: v1 is batch-first",
-    "Large organisations whose platform team already builds its own",
     "Teams that want a fully managed SaaS",
     "A small team with no Kubernetes and no residency constraint: a managed warehouse is simpler",
     "Production on AWS or Azure: the cloud targets are alpha and preview until the cloud beta",

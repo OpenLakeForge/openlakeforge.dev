@@ -14,7 +14,7 @@ const logo = (file: string) => files[`../../assets/logos/${file}`];
   <ul>
     {components.map(({ name, file }) => (
       <li>
-        <span class="tile"><Image src={logo(file)} alt="" width={36} densities={[1, 2]} loading="lazy" /></span>
+        <span class="tile"><Image src={logo(file)} alt="" width={48} densities={[1, 2]} loading="lazy" /></span>
         <span class="name">{name}</span>
       </li>
     ))}
@@ -24,11 +24,12 @@ const logo = (file: string) => files[`../../assets/logos/${file}`];
 <style>
   .strip { display: flex; flex-direction: column; align-items: center; gap: var(--olf-space-8); padding-top: var(--olf-space-32); } /* room for the thermocline (landing.css) */
   .muted { color: var(--olf-text-muted); text-align: center; }
+  /* Equal columns, so a long name (OpenMetadata) does not widen its gap. */
   ul {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 6.5rem);
     justify-content: center;
-    gap: var(--olf-space-6) var(--olf-space-10);
+    gap: var(--olf-space-6) var(--olf-space-2);
     width: 100%;
     margin: 0;
     padding: 0;
@@ -38,17 +39,18 @@ const logo = (file: string) => files[`../../assets/logos/${file}`];
   .tile {
     display: grid;
     place-items: center;
-    width: 3.5rem;
-    height: 3.5rem;
+    width: 4rem;
+    height: 4rem;
     border-radius: var(--olf-radius-lg);
     background: var(--abyss-50);
     box-shadow: inset 0 0 0 1px rgb(11 34 53 / 0.08);
   }
-  .tile img { width: 2.25rem; height: 2.25rem; object-fit: contain; }
+  /* The logo files are cropped to their edges: a box smaller than the tile keeps them off its border. */
+  .tile img { width: 2.5rem; height: 2.5rem; object-fit: contain; }
   .name { font-size: var(--olf-text-small); color: var(--olf-text-secondary); }
   @media (max-width: 48rem) {
-    ul { gap: var(--olf-space-5); }
-    .tile { width: 3rem; height: 3rem; }
-    .tile img { width: 1.875rem; height: 1.875rem; }
+    ul { grid-template-columns: repeat(auto-fit, 5.5rem); gap: var(--olf-space-5) var(--olf-space-1); }
+    .tile { width: 3.5rem; height: 3.5rem; }
+    .tile img { width: 2.25rem; height: 2.25rem; }
   }
 </style>
