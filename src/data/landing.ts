@@ -21,11 +21,11 @@ export const sections = [
 ].map((s, i) => ({ ...s, depth: `${String(i * 10).padStart(2, "0")} m` }));
 
 /** The latest release, shown in the announcement bar. */
-export const release = { version: "0.6.0-alpha.3", note: "Frozen project contracts, an upgrade path from v0.5, and Gold as one dbt project." };
+export const release = { version: "0.7.5-beta.1", note: "Business governance in Git: owners, glossaries, Ossie metrics and freshness SLAs, published to OpenMetadata." };
 
 /** The README Quickstart. Phase 3 reads these from the synced README instead. */
 export const installCommands = [
-  { command: 'uv tool install "openlakeforge==0.6.0a3" --python 3.12', comment: "" },
+  { command: 'uv tool install "openlakeforge==0.7.5b1" --python 3.12', comment: "" },
   { command: "olf init", comment: "openlakeforge.yaml + lakehouse_code/" },
   { command: "olf infra deploy", comment: "kind cluster + the whole platform" },
 ];
@@ -61,7 +61,8 @@ export const reasons = [
 export const codeLayers = [
   { name: "Infrastructure", what: "Terraform + Helm, pinned in the release", file: "infra/ · component-catalog.yaml" },
   { name: "Platform", what: "Provider, stages, preset, identity", file: "openlakeforge.yaml" },
-  { name: "Data products", what: "Domains, products, sources", file: "governance.yml · source.yaml" },
+  { name: "Data products", what: "Domains, products, owners, SLAs, sources", file: "governance.yml · source.yaml" },
+  { name: "Semantics", what: "Glossary terms and Ossie metrics", file: "glossaries/ · semantic/" },
   { name: "Bronze → Silver", what: "Ingestion and technical contracts", file: "bronze/ · silver/" },
   { name: "Gold", what: "Business marts in SQL", file: "gold/ (dbt)" },
   { name: "Orchestration", what: "One job per product", file: "pipelines/dagster/" },
@@ -113,7 +114,7 @@ export const targets = [
     title: "kind on Docker",
     text: "The whole platform on your machine. Plain HTTP on *.olf.localhost, no certificates.",
     command: "olf infra deploy --provider local",
-    status: { label: "Supported · alpha", tone: "supported" },
+    status: { label: "Supported · beta", tone: "supported" },
     guide: "/docs/guides/local-installation/",
   },
   {

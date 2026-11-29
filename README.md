@@ -12,8 +12,7 @@ which runs before `dev` and `build`. A new release bumps `docs.lock` and the
 announcement bar (`release` in `src/data/landing.ts`) together.
 
 The [Floe](https://github.com/OpenLakeForge/floe) documentation is synced the
-same way, from the Floe ref in `floe.lock` (`main` until a Floe release ships
-`docs/navigation.yaml`), and served under **/floe/** with its own sidebar
+same way, from the Floe ref in `floe.lock` (the latest Floe release tag), and served under **/floe/** with its own sidebar
 (`src/route-middleware.ts` shows each page only the sidebar of its section).
 `FLOE_DOCS_REF` and `FLOE_DOCS_DIR` override it like `OLF_DOCS_REF` and
 `OLF_DOCS_DIR`. Floe's `CHANGELOG.md` is published at `/floe/changelog/`, last in the Floe sidebar.
@@ -61,5 +60,5 @@ from a clean checkout of `main`: `npm ci && npm run build && npx wrangler deploy
 after `npx wrangler login`.
 
 **Status:** the presentation page and the docs sync are built. The docs come
-from the openlakeforge `v0.6.0-alpha.3` tag (`docs.lock`). See
+from the openlakeforge `v0.7.5-beta.1` tag (`docs.lock`), the Floe docs from the floe `v1.1.0` tag (`floe.lock`). See
 [PLAN.md](PLAN.md).

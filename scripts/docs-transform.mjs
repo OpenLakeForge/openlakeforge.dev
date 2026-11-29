@@ -94,11 +94,14 @@ export function extractDescription(body) {
   return plain.length <= 160 ? plain : `${plain.slice(0, 157).replace(/\s+\S*$/, "")}…`;
 }
 
-/** T3: the site slug of a repository path, README as the folder index. */
+/**
+ * T3: the site slug of a repository path, README as the folder index. Lowercase,
+ * as Starlight routes every page: a link to `adr/TEMPLATE/` would 404.
+ */
 export function defaultSlug(repoPath) {
   const path = repoPath.replace(/^docs\//, "").replace(/\.md$/, "");
   if (path === "README") return "";
-  return path.endsWith("/README") ? path.slice(0, -"/README".length) : path;
+  return (path.endsWith("/README") ? path.slice(0, -"/README".length) : path).toLowerCase();
 }
 
 /** The site route of a slug under a section of the docs collection: `docs` (OpenLakeForge) or `floe`. */

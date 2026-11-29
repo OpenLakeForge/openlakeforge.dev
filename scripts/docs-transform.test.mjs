@@ -35,6 +35,7 @@ test("slugs follow the path under docs/, README as the folder index", () => {
   assert.equal(defaultSlug("docs/README.md"), "");
   assert.equal(defaultSlug("docs/adr/README.md"), "adr");
   assert.equal(defaultSlug("docs/get-started/quickstart.md"), "get-started/quickstart");
+  assert.equal(defaultSlug("docs/adr/TEMPLATE.md"), "adr/template");
 });
 
 test("links to published pages become site routes, keeping the anchor", () => {
