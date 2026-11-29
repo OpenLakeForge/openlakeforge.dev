@@ -65,7 +65,7 @@ export const codeLayers = [
   { name: "Semantics", what: "Glossary terms and Ossie metrics", file: "glossaries/ · semantic/" },
   { name: "Bronze → Silver", what: "Ingestion and technical contracts", file: "bronze/ · silver/" },
   { name: "Gold", what: "Business marts in SQL", file: "gold/ (dbt)" },
-  { name: "Orchestration", what: "One job per product", file: "pipelines/dagster/" },
+  { name: "Orchestration", what: "One job per product, alerts on failures and SLAs", file: "pipelines/dagster/ · alerts.yml" },
   { name: "Dashboards", what: "Reports over Gold", file: "dashboards/superset/" },
   { name: "Delivery", what: "Build once, promote DEV → PROD", file: "GitHub Actions · revisions" },
 ];
@@ -91,17 +91,20 @@ export const projectTree = [
   { line: "my-lakehouse/", comment: "" },
   { line: "├── openlakeforge.yaml", comment: "provider, stages" },
   { line: "└── lakehouse_code/", comment: "" },
-  { line: "    ├── governance.yml", comment: "domains, products" },
+  { line: "    ├── governance.yml", comment: "domains, products, owners" },
+  { line: "    ├── glossaries/", comment: "business terms" },
   { line: "    ├── bronze/", comment: "dlt sources" },
   { line: "    ├── silver/", comment: "data contracts" },
   { line: "    ├── gold/", comment: "one dbt project" },
+  { line: "    ├── semantic/", comment: "Ossie metrics" },
   { line: "    ├── pipelines/dagster/", comment: "jobs" },
+  { line: "    ├── alerts.yml", comment: "alert policy" },
   { line: "    └── dashboards/superset/", comment: "" },
 ];
 
 export const presets = [
   { name: "Slim", isDefault: true, includes: "Ingestion, validation, Iceberg, catalog, Trino, dbt and Dagster.", when: "The shortest path to a working lakehouse." },
-  { name: "Full", isDefault: false, includes: "Slim + OpenMetadata governance + Superset dashboards.", when: "You also want lineage, a catalog UI and dashboards." },
+  { name: "Full", isDefault: false, includes: "Slim + OpenMetadata governance, Superset dashboards and metrics history.", when: "You also want lineage, a published glossary and metrics, a catalog UI and dashboards." },
 ];
 
 /**
