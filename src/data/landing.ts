@@ -21,11 +21,11 @@ export const sections = [
 ].map((s, i) => ({ ...s, depth: `${String(i * 10).padStart(2, "0")} m` }));
 
 /** The latest release, shown in the announcement bar. */
-export const release = { version: "0.6.0-alpha.3", note: "Frozen project contracts, an upgrade path from v0.5, and Gold as one dbt project." };
+export const release = { version: "0.7.5-beta.1", note: "Business governance in Git: owners, glossaries, Ossie metrics and freshness SLAs, published to OpenMetadata." };
 
 /** The README Quickstart. Phase 3 reads these from the synced README instead. */
 export const installCommands = [
-  { command: 'uv tool install "openlakeforge==0.6.0a3" --python 3.12', comment: "" },
+  { command: 'uv tool install "openlakeforge==0.7.5b1" --python 3.12', comment: "" },
   { command: "olf init", comment: "openlakeforge.yaml + lakehouse_code/" },
   { command: "olf infra deploy", comment: "kind cluster + the whole platform" },
 ];
@@ -61,10 +61,11 @@ export const reasons = [
 export const codeLayers = [
   { name: "Infrastructure", what: "Terraform + Helm, pinned in the release", file: "infra/ · component-catalog.yaml" },
   { name: "Platform", what: "Provider, stages, preset, identity", file: "openlakeforge.yaml" },
-  { name: "Data products", what: "Domains, products, sources", file: "governance.yml · source.yaml" },
+  { name: "Data products", what: "Domains, products, owners, SLAs, sources", file: "governance.yml · source.yaml" },
+  { name: "Semantics", what: "Glossary terms and Ossie metrics", file: "glossaries/ · semantic/" },
   { name: "Bronze → Silver", what: "Ingestion and technical contracts", file: "bronze/ · silver/" },
   { name: "Gold", what: "Business marts in SQL", file: "gold/ (dbt)" },
-  { name: "Orchestration", what: "One job per product", file: "pipelines/dagster/" },
+  { name: "Orchestration", what: "One job per product, alerts on failures and SLAs", file: "pipelines/dagster/ · alerts.yml" },
   { name: "Dashboards", what: "Reports over Gold", file: "dashboards/superset/" },
   { name: "Delivery", what: "Build once, promote DEV → PROD", file: "GitHub Actions · revisions" },
 ];
@@ -90,17 +91,20 @@ export const projectTree = [
   { line: "my-lakehouse/", comment: "" },
   { line: "├── openlakeforge.yaml", comment: "provider, stages" },
   { line: "└── lakehouse_code/", comment: "" },
-  { line: "    ├── governance.yml", comment: "domains, products" },
+  { line: "    ├── governance.yml", comment: "domains, products, owners" },
+  { line: "    ├── glossaries/", comment: "business terms" },
   { line: "    ├── bronze/", comment: "dlt sources" },
   { line: "    ├── silver/", comment: "data contracts" },
   { line: "    ├── gold/", comment: "one dbt project" },
+  { line: "    ├── semantic/", comment: "Ossie metrics" },
   { line: "    ├── pipelines/dagster/", comment: "jobs" },
+  { line: "    ├── alerts.yml", comment: "alert policy" },
   { line: "    └── dashboards/superset/", comment: "" },
 ];
 
 export const presets = [
   { name: "Slim", isDefault: true, includes: "Ingestion, validation, Iceberg, catalog, Trino, dbt and Dagster.", when: "The shortest path to a working lakehouse." },
-  { name: "Full", isDefault: false, includes: "Slim + OpenMetadata governance + Superset dashboards.", when: "You also want lineage, a catalog UI and dashboards." },
+  { name: "Full", isDefault: false, includes: "Slim + OpenMetadata governance, Superset dashboards and metrics history.", when: "You also want lineage, a published glossary and metrics, a catalog UI and dashboards." },
 ];
 
 /**
@@ -113,7 +117,7 @@ export const targets = [
     title: "kind on Docker",
     text: "The whole platform on your machine. Plain HTTP on *.olf.localhost, no certificates.",
     command: "olf infra deploy --provider local",
-    status: { label: "Supported · alpha", tone: "supported" },
+    status: { label: "Supported · beta", tone: "supported" },
     guide: "/docs/guides/local-installation/",
   },
   {
@@ -150,7 +154,6 @@ export const fit = {
   ],
   notYet: [
     "Streaming workloads: v1 is batch-first",
-    "Large organisations whose platform team already builds its own",
     "Teams that want a fully managed SaaS",
     "A small team with no Kubernetes and no residency constraint: a managed warehouse is simpler",
     "Production on AWS or Azure: the cloud targets are alpha and preview until the cloud beta",
