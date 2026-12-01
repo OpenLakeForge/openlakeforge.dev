@@ -1,6 +1,6 @@
 ---
 import { requirements } from "../../data/landing";
-import { docsHref, quickstartHref, repositoryUrl } from "../../lib/nav";
+import { contactEmail, docsHref, quickstartHref, repositoryUrl } from "../../lib/nav";
 ---
 
 <section class="wrap section" id="get-started">
@@ -14,8 +14,10 @@ import { docsHref, quickstartHref, repositoryUrl } from "../../lib/nav";
     <div class="actions">
       <a class="btn btn-primary" href={quickstartHref}>Read the quick start <span aria-hidden="true">→</span></a>
       <a class="btn btn-secondary" href={docsHref}>Browse the docs <span aria-hidden="true">→</span></a>
+      <a class="btn btn-secondary" href={`mailto:${contactEmail}`}>Contact us <span aria-hidden="true">→</span></a>
     </div>
     <p class="community">
+      Planning a deployment for your team or your clients? Write to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
       Stuck, or missing a feature? <a href={`${repositoryUrl}/issues/new/choose`}>Open an issue on GitHub</a>.
       Want to help build it? <a href={`${repositoryUrl}/blob/main/CONTRIBUTING.md`}>Read the contributing guide</a>.
     </p>
