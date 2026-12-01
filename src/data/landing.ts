@@ -13,6 +13,7 @@ export const sections = [
   { id: "how-it-works", label: "How it works" },
   { id: "why", label: "Why OpenLakeForge" },
   { id: "everything-as-code", label: "Everything as code" },
+  { id: "governed", label: "Governed and observed" },
   { id: "stages", label: "From commit to PROD" },
   { id: "your-project", label: "Your project" },
   { id: "deploy-anywhere", label: "Deploy anywhere" },
@@ -44,7 +45,7 @@ export const components = [
 ];
 
 export const layers = [
-  { tag: "bronze", label: "Bronze", tool: "dlt", text: "Source files land as CSV in object storage." },
+  { tag: "bronze", label: "Bronze", tool: "dlt", text: "Files, APIs and databases land as raw files in object storage." },
   { tag: "silver", label: "Silver", tool: "Floe", text: "Technical contracts validate them into Iceberg tables." },
   { tag: "gold", label: "Gold", tool: "dbt-trino on Trino", text: "Business marts are modelled in SQL and run in the query engine." },
 ];
@@ -86,6 +87,35 @@ export const agentSession: { kind: "you" | "cmd" | "note" | "ok" | "wait" | "gap
   { kind: "ok", text: "deploy-stage dev · e2e passed" },
   { kind: "wait", text: "prod waits for your approval" },
 ];
+
+/** The governance section: what a project declares, what a deploy publishes, what the platform observes. */
+export const governance = {
+  steps: [
+    {
+      eyebrow: "Declared",
+      title: "In your repository",
+      text: "Owners, experts, tier and classification per domain and product, a glossary of business terms, metrics as Apache Ossie semantic models, and freshness SLAs. olf check contracts validates them offline.",
+      files: "governance.yml · glossaries/ · semantic/",
+    },
+    {
+      eyebrow: "Published",
+      title: "To OpenMetadata",
+      text: "A deploy writes owners, tags, glossary terms linked to columns, and metrics with their lineage. It changes only the fields it owns, keeps edits made in OpenMetadata, and writes nothing on a repeat deploy.",
+      files: "olf infra deploy",
+    },
+    {
+      eyebrow: "Observed",
+      title: "On the data",
+      text: "Profile statistics, filtered by each product's classification, and SLA compliance across product dependencies. A breached SLA opens an alert that names its cause.",
+      files: "alerts.yml · Portal",
+    },
+  ],
+  commands: [
+    { command: 'olf glossary search "net revenue"', comment: "definition, owner, the columns and metrics that use it" },
+    { command: "olf metric show net_revenue", comment: "SQL expression, guidance for agents, glossary terms" },
+    { command: "olf product context sales_core", comment: "tables, keys, join paths, metrics and owners" },
+  ],
+};
 
 export const projectTree = [
   { line: "my-lakehouse/", comment: "" },

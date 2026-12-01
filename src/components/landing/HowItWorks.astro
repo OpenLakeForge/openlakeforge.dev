@@ -1,7 +1,7 @@
 ---
 import Chart from "./Chart.astro";
 import { layers } from "../../data/landing";
-import chart from "../../assets/charts/architecture-local-dark.svg";
+import chart from "../../assets/charts/architecture-simple-dark.svg";
 ---
 
 <section class="wrap section" id="how-it-works">
@@ -15,8 +15,9 @@ import chart from "../../assets/charts/architecture-local-dark.svg";
   </div>
   <Chart
     src={chart}
-    alt="OpenLakeForge architecture: Dagster orchestrates dlt, Floe and dbt-trino over Bronze, Silver and Gold Iceberg tables in object storage, queried by Trino and Superset and governed by OpenMetadata"
+    alt="OpenLakeForge in five steps: Dagster runs dlt, Floe and dbt over Bronze, Silver and Gold Iceberg tables in your object storage; Trino serves SQL to BI tools and Superset; OpenMetadata publishes lineage, owners, glossary, metrics and SLAs"
   />
+  <p class="more"><a href="/docs/architecture/overview/">See the full architecture <span aria-hidden="true">→</span></a></p>
   <div class="grid grid-3 layers">
     {layers.map(({ tag, label, tool, text }) => (
       <article class="card">
@@ -29,6 +30,8 @@ import chart from "../../assets/charts/architecture-local-dark.svg";
 </section>
 
 <style>
+  .more { margin: var(--olf-space-3) 0 0; text-align: right; font-size: var(--olf-text-small); }
+  .more a { color: var(--olf-link); }
   .layers { margin-top: var(--olf-space-5); }
   .card .text { font-size: var(--olf-text-body); color: var(--olf-text-primary); }
 </style>
