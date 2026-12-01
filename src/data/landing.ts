@@ -14,7 +14,6 @@ export const sections = [
   { id: "why", label: "Why OpenLakeForge" },
   { id: "everything-as-code", label: "Everything as code" },
   { id: "governed", label: "Governed and observed" },
-  { id: "stages", label: "From commit to PROD" },
   { id: "your-project", label: "Your project" },
   { id: "deploy-anywhere", label: "Deploy anywhere" },
   { id: "good-fit", label: "Is it a good fit?" },
