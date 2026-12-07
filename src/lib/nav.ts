@@ -7,6 +7,6 @@ export const headerLinks = [
 ];
 
 export const repositoryUrl = "https://github.com/OpenLakeForge/openlakeforge";
-export const contactEmail = "contact@alexismetwalli.com";
+export const contactEmail = "contact@openlakeforge.dev";
 export const quickstartHref = "/docs/get-started/quickstart/";
 export const docsHref = "/docs/";
