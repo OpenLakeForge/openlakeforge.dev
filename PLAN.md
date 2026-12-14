@@ -152,7 +152,7 @@ One component per section; copy is final in Figma.
 | 6 | **Everything as code** | "Every layer is code. *Every layer is AI-ready.*", layer → file table, illustrative agent session | Figma |
 | 7 | From a commit to PROD | Stage-promotion chart + one paragraph | `docs/assets/stage-promotion-{dark,light}.svg` |
 | 8 | Your project | Project tree + Slim / Full presets | README "Your project", "Slim or Full?" |
-| 9 | Deploy anywhere | Local / AWS / Azure cards | README "Deploy to the cloud" |
+| 9 | Sovereign by design | Six target cards, the hyperscalers last: name, status, logo, `provider.type`, guide link | The deploy guides |
 | 10 | Is it a good fit? | Good fit / Not yet | README "Is it a good fit?" |
 | 11 | Final CTA | "The lake is yours. *We bring the forge.*" + Quick start / Browse the docs | Figma |
 

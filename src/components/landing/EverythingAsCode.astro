@@ -12,58 +12,58 @@ const lines = agentSession.map(({ kind, text = "", comment }) => ({ kind, mark: 
     <p class="eyebrow">Everything as code · AI-ready</p>
     <h2 class="title">Every layer is code.<br /><span class="accent">Every layer is AI-ready.</span></h2>
     <p class="lede">
-      Infrastructure, data contracts, SQL, pipelines, governance, alerts, dashboards and CI are all declarative files in Git. An AI agent reads
-      the same source of truth as your team, proposes changes as pull requests, and the platform validates them like any
-      other change.
+      Every layer is a file in Git. An AI agent changes them the way your team does: through a pull request the
+      platform tests.
     </p>
   </div>
   <div class="split">
-    <table>
-      <caption class="sr-only">Each platform layer and the files that describe it</caption>
-      <tbody>
-        {codeLayers.map(({ name, what, file }) => (
-          <tr>
-            <th scope="row"><span class="name">{name}</span><span class="what">{what}</span></th>
-            <td><code>{file}</code></td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <ul class="layers" aria-label="Each platform layer and the files that hold it">
+      {codeLayers.map(({ name, file }) => (
+        <li><span class="name">{name}</span><code>{file}</code></li>
+      ))}
+    </ul>
     <figure class="session">
-      <figcaption><span>Agent session</span><span>Illustrative</span></figcaption>
-      <pre class="terminal"><code>{lines.map(({ kind, mark, text, comment }) => <span class={`line ${kind}`}>{(kind === "you" || kind === "cmd") ? <span class="prompt">{mark}</span> : mark}{text}{comment && <span class="comment">{`   # ${comment}`}</span>}</span>)}</code></pre>
+      <figcaption class="sr-only">An illustrative agent session</figcaption>
+      <pre class="terminal"><code><span class="bar"><span>Agent session</span><span>Illustrative</span></span>{lines.map(({ kind, mark, text, comment }) => <span class={`line ${kind}`}>{(kind === "you" || kind === "cmd") ? <span class="prompt">{mark}</span> : mark}{text}{comment && <span class="comment">{`   # ${comment}`}</span>}</span>)}</code></pre>
     </figure>
   </div>
 </section>
 
 <style>
-  /* The session takes the width its lines need (up to 30rem, past which the
-     request wraps); the table takes the rest. */
-  .split { display: grid; grid-template-columns: minmax(22rem, 1fr) minmax(0, max-content); gap: var(--olf-space-6); align-items: start; }
-  table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
+  /* The list and the terminal share one height: the list's rows spread to
+     the terminal's, so both start and end on the same lines. */
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: var(--olf-space-6); align-items: stretch; }
+  .layers {
+    display: grid;
+    grid-auto-rows: 1fr;
+    margin: 0;
+    padding: 0;
+    list-style: none;
     border: 1px solid var(--olf-border-default);
     border-radius: var(--olf-radius-lg);
     overflow: hidden;
   }
-  tr:nth-child(odd) { background: var(--olf-bg-surface); }
-  th, td { padding: var(--olf-space-3) var(--olf-space-5); text-align: left; vertical-align: middle; }
-  th { display: flex; flex-direction: column; gap: var(--olf-space-0-5); font-weight: 400; }
+  .layers li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--olf-space-1) var(--olf-space-4);
+    padding: var(--olf-space-3) var(--olf-space-5);
+  }
+  .layers li:nth-child(odd) { background: var(--olf-bg-surface); }
   .name { font: 600 var(--olf-text-body) / 1.5 var(--olf-font-body); }
-  .what { font-size: var(--olf-text-small); line-height: 1.4; color: var(--olf-text-secondary); }
-  td code { font: var(--olf-text-small) / 1.4 var(--olf-font-mono); color: var(--olf-link); }
-  td:last-child { text-align: right; }
-  .session { margin: 0; max-width: 30rem; }
-  figcaption {
+  .layers code { font: var(--olf-text-small) / 1.4 var(--olf-font-mono); color: var(--olf-link); }
+  .session { display: flex; margin: 0; }
+  .session .terminal { flex: 1; margin: 0; }
+  .bar {
     display: flex;
     justify-content: space-between;
-    padding: 0 var(--olf-space-1) var(--olf-space-2);
+    margin-bottom: var(--olf-space-3);
     font: 500 0.6875rem / 1.4 var(--olf-font-mono);
     letter-spacing: var(--olf-tracking-label);
     text-transform: uppercase;
-    color: var(--olf-text-muted);
+    color: var(--abyss-400);
   }
   .line { display: block; white-space: pre; min-height: 1.7em; }
   .gap { min-height: 0.75em; }
@@ -76,10 +76,10 @@ const lines = agentSession.map(({ kind, text = "", comment }) => ({ kind, mark: 
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   @media (max-width: 64rem) {
     .split { grid-template-columns: minmax(0, 1fr); }
-    .session { max-width: none; }
+    .layers { grid-auto-rows: auto; }
   }
+  /* Too narrow for name and files side by side: every row stacks them. */
   @media (max-width: 48rem) {
-    tr { display: flex; flex-direction: column; }
-    td:last-child { text-align: left; padding-top: 0; }
+    .layers li { flex-direction: column; align-items: flex-start; }
   }
 </style>

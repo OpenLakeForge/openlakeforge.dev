@@ -15,17 +15,17 @@ export const sections = [
   { id: "everything-as-code", label: "Everything as code" },
   { id: "governed", label: "Governed and observed" },
   { id: "your-project", label: "Your project" },
-  { id: "deploy-anywhere", label: "Deploy anywhere" },
+  { id: "deploy-anywhere", label: "Sovereign by design" },
   { id: "good-fit", label: "Is it a good fit?" },
   { id: "get-started", label: "Get started" },
 ].map((s, i) => ({ ...s, depth: `${String(i * 10).padStart(2, "0")} m` }));
 
 /** The latest release, shown in the announcement bar. */
-export const release = { version: "0.7.5-beta.1", note: "Business governance in Git: owners, glossaries, Ossie metrics and freshness SLAs, published to OpenMetadata." };
+export const release = { version: "0.8.0-beta.1", note: "Your own K3s cluster, Scaleway and OVHcloud are supported, next to local." };
 
 /** The README Quickstart. Phase 3 reads these from the synced README instead. */
 export const installCommands = [
-  { command: 'uv tool install "openlakeforge==0.7.5b1" --python 3.12', comment: "" },
+  { command: 'uv tool install "openlakeforge==0.8.0b1" --python 3.12', comment: "" },
   { command: "olf init", comment: "openlakeforge.yaml + lakehouse_code/" },
   { command: "olf infra deploy", comment: "kind cluster + the whole platform" },
 ];
@@ -50,24 +50,22 @@ export const layers = [
 ];
 
 export const reasons = [
-  { eyebrow: "Sovereign", title: "Yours end to end", text: "Your infrastructure, your storage, your data: no third-party service in the data path. Apache-2.0." },
-  { eyebrow: "Small teams", title: "Run by one data team", text: "Assembled, pinned and tested, so you don't need a platform engineer to start." },
-  { eyebrow: "Modular", title: "Start with the core", text: "Run the core data path alone, add governance and dashboards when you need them." },
-  { eyebrow: "Portable", title: "Built to move", text: "Designed so local Kubernetes, AWS and Azure share the same platform contracts. Local leads; the cloud follows." },
-  { eyebrow: "Open format", title: "Apache Iceberg", text: "Storage stays independent from the engines that read it." },
-  { eyebrow: "Batteries included", title: "Infrastructure included", text: "Kubernetes, Terraform and Helm ship with the platform, pinned and tested." },
+  { icon: "shield-check", title: "Yours end to end", text: "Your infrastructure, your data. No third-party service in the data path." },
+  { icon: "users", title: "Run by one data team", text: "Assembled, pinned and tested. No platform team needed to start." },
+  { icon: "blocks", title: "Start with the core", text: "Run the data path alone. Add governance and dashboards later." },
+  { icon: "move", title: "Built to move", text: "The same project on your laptop, your cluster or your cloud." },
+  { icon: "mountain-snow", title: "Apache Iceberg", text: "Open tables, independent of the engines that read them." },
+  { icon: "package-check", title: "Infrastructure included", text: "Kubernetes, Terraform and Helm ship pinned with the platform." },
 ];
 
+/** One row per layer: what it is and the files that hold it. */
 export const codeLayers = [
-  { name: "Infrastructure", what: "Terraform + Helm, pinned in the release", file: "infra/ · component-catalog.yaml" },
-  { name: "Platform", what: "Provider, stages, preset, identity", file: "openlakeforge.yaml" },
-  { name: "Data products", what: "Domains, products, owners, SLAs, sources", file: "governance.yml · source.yaml" },
-  { name: "Semantics", what: "Glossary terms and Ossie metrics", file: "glossaries/ · semantic/" },
-  { name: "Bronze → Silver", what: "Ingestion and technical contracts", file: "bronze/ · silver/" },
-  { name: "Gold", what: "Business marts in SQL", file: "gold/ (dbt)" },
-  { name: "Orchestration", what: "One job per product, alerts on failures and SLAs", file: "pipelines/dagster/ · alerts.yml" },
-  { name: "Dashboards", what: "Reports over Gold", file: "dashboards/superset/" },
-  { name: "Delivery", what: "Build once, promote DEV → PROD", file: "GitHub Actions · revisions" },
+  { name: "Infrastructure", file: "infra/ · openlakeforge.yaml" },
+  { name: "Data pipeline", file: "bronze/ · silver/ · gold/" },
+  { name: "Governance", file: "governance.yml · glossaries/ · semantic/" },
+  { name: "Orchestration", file: "pipelines/dagster/ · alerts.yml" },
+  { name: "Dashboards", file: "dashboards/superset/" },
+  { name: "Delivery", file: "GitHub Actions · revisions" },
 ];
 
 /** Illustrative agent session: real olf commands, ending in a reviewed pull request. */
@@ -90,29 +88,14 @@ export const agentSession: { kind: "you" | "cmd" | "note" | "ok" | "wait" | "gap
 /** The governance section: what a project declares, what a deploy publishes, what the platform observes. */
 export const governance = {
   steps: [
-    {
-      eyebrow: "Declared",
-      title: "In your repository",
-      text: "Owners, experts, tier and classification per domain and product, a glossary of business terms, metrics as Apache Ossie semantic models, and freshness SLAs. olf check contracts validates them offline.",
-      files: "governance.yml · glossaries/ · semantic/",
-    },
-    {
-      eyebrow: "Published",
-      title: "To OpenMetadata",
-      text: "A deploy writes owners, tags, glossary terms linked to columns, and metrics with their lineage. It changes only the fields it owns, keeps edits made in OpenMetadata, and writes nothing on a repeat deploy.",
-      files: "olf infra deploy",
-    },
-    {
-      eyebrow: "Observed",
-      title: "On the data",
-      text: "Profile statistics, filtered by each product's classification, and SLA compliance across product dependencies. A breached SLA opens an alert that names its cause.",
-      files: "alerts.yml · Portal",
-    },
+    { eyebrow: "Declared", title: "In your repository", text: "Owners, glossary terms, Ossie metrics and freshness SLAs.", files: "governance.yml · glossaries/ · semantic/" },
+    { eyebrow: "Published", title: "To OpenMetadata", text: "Every deploy publishes them, with their lineage.", files: "olf infra deploy" },
+    { eyebrow: "Observed", title: "On the data", text: "Profiles, SLA compliance and run quality, with alerts.", files: "alerts.yml · Portal" },
   ],
   commands: [
-    { command: 'olf glossary search "net revenue"', comment: "definition, owner, the columns and metrics that use it" },
-    { command: "olf metric show net_revenue", comment: "SQL expression, guidance for agents, glossary terms" },
-    { command: "olf product context sales_core", comment: "tables, keys, join paths, metrics and owners" },
+    { command: 'olf glossary search "net revenue"', comment: "definition, owner, where it is used" },
+    { command: "olf metric show net_revenue", comment: "SQL expression and guidance for agents" },
+    { command: "olf product context sales_core", comment: "tables, join paths, metrics, owners" },
   ],
 };
 
@@ -137,46 +120,30 @@ export const presets = [
 ];
 
 /**
- * Each target's maturity, as the synced release's guides state it. A release
- * that changes a provider's status updates its `status` here.
+ * The deployment targets, the hyperscalers last. The statuses are the
+ * maintainers' (December 2026): on-prem and OVHcloud are supported although
+ * the v0.8.0-beta.1 guides still call them previews. A change of status
+ * updates `status` here, and `release.note` and `llmsSummary`
+ * (src/lib/llms.ts) follow it.
+ *
+ * Logos in src/assets/logos/: kind.png from openlakeforge's
+ * docs/architecture/diagrams/src/overview/logos.json (kubernetes-sigs/kind);
+ * k3s, scaleway, azure and aws from devicon 2.18.0 (MIT, the *-original.svg
+ * files); ovhcloud from simple-icons 16.41.0 (CC0) in its brand colour #123F6D.
  */
 export const targets = [
-  {
-    eyebrow: "Local",
-    title: "kind on Docker",
-    text: "The whole platform on your machine. Plain HTTP on *.olf.localhost, no certificates.",
-    command: "olf infra deploy --provider local",
-    status: { label: "Supported · beta", tone: "supported" },
-    guide: "/docs/guides/local-installation/",
-  },
-  {
-    eyebrow: "AWS",
-    title: "EKS, S3, RDS, Glue",
-    text: "Managed Kubernetes, storage, database and catalog. Passes the end-to-end suite in a test account; not production-hardened.",
-    command: "olf infra deploy --provider aws",
-    status: { label: "Alpha · test accounts", tone: "preview" },
-    guide: "/docs/guides/cloud/deploy-to-aws/",
-  },
-  {
-    eyebrow: "Azure",
-    title: "AKS and ACR",
-    text: "The in-cluster platform services on Azure Kubernetes Service. Checked with terraform validate and plan, not yet deployed live.",
-    command: "olf infra deploy --provider azure",
-    status: { label: "Preview · plan only", tone: "experimental" },
-    guide: "/docs/guides/cloud/deploy-to-azure/",
-  },
+  { name: "Local (kind)", logo: "kind.png", provider: "local", status: { label: "Supported", tone: "supported" }, guide: "/docs/guides/local-installation/" },
+  { name: "K3s (on-prem)", logo: "k3s.svg", provider: "onprem", status: { label: "Supported", tone: "supported" }, guide: "/docs/guides/deploy-to-your-cluster/" },
+  { name: "Scaleway", logo: "scaleway.svg", provider: "scaleway", status: { label: "Supported", tone: "supported" }, guide: "/docs/guides/cloud/deploy-to-scaleway/" },
+  { name: "OVHcloud", logo: "ovhcloud.svg", provider: "ovhcloud", status: { label: "Supported", tone: "supported" }, guide: "/docs/guides/cloud/deploy-to-ovhcloud/" },
+  { name: "Azure", logo: "azure.svg", provider: "azure", status: { label: "Supported · not retested", tone: "experimental" }, guide: "/docs/guides/cloud/deploy-to-azure/" },
+  { name: "AWS", logo: "aws.svg", provider: "aws", status: { label: "Preview", tone: "preview" }, guide: "/docs/guides/cloud/deploy-to-aws/" },
 ] as const;
-
-/** What a first local deploy needs, from the installation guide's Hardware section. Disk stays in the guide: its 100 GB is Full with two stages, mostly image copies, not the Slim Quickstart. */
-export const requirements = {
-  summary: "Docker with 4 CPUs and 16 GB of memory",
-  firstDeploy: "the first deploy takes several minutes while images download",
-  href: "/docs/guides/local-installation/#hardware",
-};
 
 export const fit = {
   yes: [
-    "Teams whose data must stay in their own infrastructure: sovereignty, residency or sector rules (public sector, health, finance)",
+    "Teams whose data must stay in their own infrastructure or jurisdiction: sovereignty, residency or sector rules (public sector, health, finance)",
+    "Organisations that want a European cloud (Scaleway, OVHcloud) or their own Kubernetes cluster rather than a US hyperscaler",
     "Data teams already on Kubernetes that want an open, predictable-cost alternative to a proprietary warehouse",
     "Consultancies and integrators deploying the same tested platform for several clients",
     "A small team that wants a working batch lakehouse without building the platform first",
@@ -185,6 +152,5 @@ export const fit = {
     "Streaming workloads: v1 is batch-first",
     "Teams that want a fully managed SaaS",
     "A small team with no Kubernetes and no residency constraint: a managed warehouse is simpler",
-    "Production on AWS or Azure: the cloud targets are alpha and preview until the cloud beta",
   ],
 };

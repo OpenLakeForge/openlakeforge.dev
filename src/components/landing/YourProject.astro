@@ -15,19 +15,20 @@ const width = Math.max(...projectTree.map((l) => l.line.length)) + 3;
           so your repository holds only what is yours.
         </p>
       </div>
-      <div class="grid grid-2">
-        {presets.map(({ name, isDefault, includes, when }) => (
-          <article class:list={["card", { default: isDefault }]}>
-            <h3>{name} {isDefault && <span class="badge">Default</span>}</h3>
-            <p class="includes">{includes}</p>
-            <p class="when">{when}</p>
-          </article>
-        ))}
-      </div>
     </div>
     <pre class="terminal tree" aria-label="Project layout"><code>{projectTree.map(({ line, comment }) => (
       <span class="line">{comment ? line.padEnd(width) : line}{comment && <span class="comment"># {comment}</span>}</span>
     ))}</code></pre>
+  </div>
+  <!-- Under the split, across the full width: in the text column they were too narrow. -->
+  <div class="grid grid-2 presets">
+    {presets.map(({ name, isDefault, includes, when }) => (
+      <article class:list={["card", { default: isDefault }]}>
+        <h3>{name} {isDefault && <span class="badge">Default</span>}</h3>
+        <p class="includes">{includes}</p>
+        <p class="when">{when}</p>
+      </article>
+    ))}
   </div>
 </section>
 
@@ -35,7 +36,8 @@ const width = Math.max(...projectTree.map((l) => l.line.length)) + 3;
   /* The tree takes the width its longest line needs, and only scrolls when
      the text column is down to its minimum. */
   .split { display: grid; grid-template-columns: minmax(22rem, 1fr) minmax(0, max-content); gap: var(--olf-space-12); align-items: center; }
-  .section-head { margin-bottom: var(--olf-space-8); }
+  .section-head { margin-bottom: 0; }
+  .presets { margin-top: var(--olf-space-10); }
   .lede code { font-family: var(--olf-font-mono); font-size: 0.9em; color: var(--olf-link); }
   .card.default { border-color: var(--olf-accent); }
   .card h3 { display: flex; align-items: center; gap: var(--olf-space-3); font-size: var(--olf-text-h3); }
