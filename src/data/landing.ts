@@ -209,7 +209,7 @@ export const targetGroups = [
       {
         eyebrow: "AWS",
         title: "EKS, S3, RDS, Glue",
-        text: "A subset of the platform modules on managed services. Passes the end-to-end suite in a test account; not production-hardened.",
+        text: "A subset of the platform modules on managed services. Passes the end-to-end suite in a test account.",
         provider: "aws",
         status: { label: "Preview · test accounts", tone: "preview" },
         guide: "/docs/guides/cloud/deploy-to-aws/",
@@ -245,7 +245,6 @@ export const fit = {
     "Streaming workloads: v1 is batch-first",
     "Teams that want a fully managed SaaS",
     "A small team with no Kubernetes and no residency constraint: a managed warehouse is simpler",
-    "Production-critical use: the project is in beta, and its promise covers local and Scaleway only",
     "On-prem high availability: your own cluster is a preview, tested on a K3s lab",
   ],
 };
