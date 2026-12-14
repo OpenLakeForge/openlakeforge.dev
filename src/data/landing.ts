@@ -50,24 +50,22 @@ export const layers = [
 ];
 
 export const reasons = [
-  { eyebrow: "Sovereign", title: "Yours end to end", text: "Your servers, a European cloud or your own cloud account: your storage, your catalog, your data. No third-party service in the data path. Apache-2.0." },
-  { eyebrow: "Small teams", title: "Run by one data team", text: "Assembled, pinned and tested, so you don't need a platform engineer to start." },
-  { eyebrow: "Modular", title: "Start with the core", text: "Run the core data path alone, add governance and dashboards when you need them." },
-  { eyebrow: "Portable", title: "Built to move", text: "Local, your own K3s cluster, Scaleway, OVHcloud, AWS and Azure share the same platform contracts. Your project does not change; only the profile does." },
-  { eyebrow: "Open format", title: "Apache Iceberg", text: "Storage stays independent from the engines that read it." },
-  { eyebrow: "Batteries included", title: "Infrastructure included", text: "Kubernetes, Terraform and Helm ship with the platform, pinned and tested." },
+  { icon: "shield-check", title: "Yours end to end", text: "Your infrastructure, your data. No third-party service in the data path." },
+  { icon: "users", title: "Run by one data team", text: "Assembled, pinned and tested. No platform team needed to start." },
+  { icon: "blocks", title: "Start with the core", text: "Run the data path alone. Add governance and dashboards later." },
+  { icon: "move", title: "Built to move", text: "The same project on your laptop, your cluster or your cloud." },
+  { icon: "mountain-snow", title: "Apache Iceberg", text: "Open tables, independent of the engines that read them." },
+  { icon: "package-check", title: "Infrastructure included", text: "Kubernetes, Terraform and Helm ship pinned with the platform." },
 ];
 
+/** One row per layer: what it is and the files that hold it. */
 export const codeLayers = [
-  { name: "Infrastructure", what: "Terraform + Helm, pinned in the release", file: "infra/ · component-catalog.yaml" },
-  { name: "Platform", what: "Provider, stages, preset, identity", file: "openlakeforge.yaml" },
-  { name: "Data products", what: "Domains, products, owners, SLAs, sources", file: "governance.yml · source.yaml" },
-  { name: "Semantics", what: "Glossary terms and Ossie metrics", file: "glossaries/ · semantic/" },
-  { name: "Bronze → Silver", what: "Ingestion and technical contracts", file: "bronze/ · silver/" },
-  { name: "Gold", what: "Business marts in SQL", file: "gold/ (dbt)" },
-  { name: "Orchestration", what: "One job per product, alerts on failures and SLAs", file: "pipelines/dagster/ · alerts.yml" },
-  { name: "Dashboards", what: "Reports over Gold", file: "dashboards/superset/" },
-  { name: "Delivery", what: "Build once, promote DEV → PROD", file: "GitHub Actions · revisions" },
+  { name: "Infrastructure", file: "infra/ · openlakeforge.yaml" },
+  { name: "Data pipeline", file: "bronze/ · silver/ · gold/" },
+  { name: "Governance", file: "governance.yml · glossaries/ · semantic/" },
+  { name: "Orchestration", file: "pipelines/dagster/ · alerts.yml" },
+  { name: "Dashboards", file: "dashboards/superset/" },
+  { name: "Delivery", file: "GitHub Actions · revisions" },
 ];
 
 /** Illustrative agent session: real olf commands, ending in a reviewed pull request. */
@@ -90,29 +88,14 @@ export const agentSession: { kind: "you" | "cmd" | "note" | "ok" | "wait" | "gap
 /** The governance section: what a project declares, what a deploy publishes, what the platform observes. */
 export const governance = {
   steps: [
-    {
-      eyebrow: "Declared",
-      title: "In your repository",
-      text: "Owners, experts, tier and classification per domain and product, a glossary of business terms, metrics as Apache Ossie semantic models, and freshness SLAs. olf check contracts validates them offline.",
-      files: "governance.yml · glossaries/ · semantic/",
-    },
-    {
-      eyebrow: "Published",
-      title: "To OpenMetadata",
-      text: "A deploy writes owners, tags, glossary terms linked to columns, and metrics with their lineage. It changes only the fields it owns, keeps edits made in OpenMetadata, and writes nothing on a repeat deploy.",
-      files: "olf infra deploy",
-    },
-    {
-      eyebrow: "Observed",
-      title: "On the data",
-      text: "Profile statistics, filtered by each product's classification, and SLA compliance across product dependencies. A breached SLA opens an alert that names its cause.",
-      files: "alerts.yml · Portal",
-    },
+    { eyebrow: "Declared", title: "In your repository", text: "Owners, glossary terms, Ossie metrics and freshness SLAs.", files: "governance.yml · glossaries/ · semantic/" },
+    { eyebrow: "Published", title: "To OpenMetadata", text: "Every deploy publishes them, with their lineage.", files: "olf infra deploy" },
+    { eyebrow: "Observed", title: "On the data", text: "Profiles, SLA compliance and run quality, with alerts.", files: "alerts.yml · Portal" },
   ],
   commands: [
-    { command: 'olf glossary search "net revenue"', comment: "definition, owner, the columns and metrics that use it" },
-    { command: "olf metric show net_revenue", comment: "SQL expression, guidance for agents, glossary terms" },
-    { command: "olf product context sales_core", comment: "tables, keys, join paths, metrics and owners" },
+    { command: 'olf glossary search "net revenue"', comment: "definition, owner, where it is used" },
+    { command: "olf metric show net_revenue", comment: "SQL expression and guidance for agents" },
+    { command: "olf product context sales_core", comment: "tables, join paths, metrics, owners" },
   ],
 };
 

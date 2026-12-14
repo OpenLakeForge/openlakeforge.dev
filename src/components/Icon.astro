@@ -1,0 +1,13 @@
+---
+// A Lucide icon (ISC, https://lucide.dev), inlined so it takes currentColor.
+// The SVGs are copied from lucide-static into src/assets/icons/.
+interface Props { name: string; size?: string }
+const { name, size = "1.5rem" } = Astro.props;
+const files = import.meta.glob<string>("../assets/icons/*.svg", { eager: true, query: "?raw", import: "default" });
+const svg = files[`../assets/icons/${name}.svg`];
+if (!svg) throw new Error(`No icon named ${name} in src/assets/icons/`);
+// Only the <svg> tag's own class and size go: a <rect> inside keeps its width and height.
+const html = svg.replace(/<svg[^>]*>/, (tag) => tag.replace(/\s(class|width|height)="[^"]*"/g, "").replace("<svg", `<svg width="${size}" height="${size}" aria-hidden="true" focusable="false"`));
+---
+
+<Fragment set:html={html} />
