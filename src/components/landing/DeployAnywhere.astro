@@ -10,7 +10,8 @@ const logo = (file: string) => files[`../../assets/logos/${file}`];
 <section class="wrap section" id="deploy-anywhere">
   <div class="section-head">
     <p class="eyebrow">Sovereign by design</p>
-    <h2 class="title">Your servers, a European cloud or your own account.</h2>
+    <h2 class="title">Your cloud, your servers or your computer.</h2>
+    <p class="lede">The same platform wherever your data must stay. Only <code>provider.type</code> changes.</p>
   </div>
   <div class="grid grid-3">
     {targets.map(({ name, logo: file, provider, status, guide }) => (
@@ -29,6 +30,7 @@ const logo = (file: string) => files[`../../assets/logos/${file}`];
 
 <style>
   .card { padding-bottom: var(--olf-space-6); }
+  .lede code { font-family: var(--olf-font-mono); font-size: 0.9em; color: var(--olf-link); }
   .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--olf-space-2); }
   .status {
     padding: var(--olf-space-0-5) var(--olf-space-2);
