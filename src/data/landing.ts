@@ -21,7 +21,7 @@ export const sections = [
 ].map((s, i) => ({ ...s, depth: `${String(i * 10).padStart(2, "0")} m` }));
 
 /** The latest release, shown in the announcement bar. */
-export const release = { version: "0.8.0-beta.1", note: "Scaleway is supported, next to local. Previews of OVHcloud and of your own on-prem K3s cluster." };
+export const release = { version: "0.8.0-beta.1", note: "Your own K3s cluster, Scaleway and OVHcloud are supported, next to local." };
 
 /** The README Quickstart. Phase 3 reads these from the synced README instead. */
 export const installCommands = [
@@ -156,9 +156,11 @@ export const sovereignty = [
 ];
 
 /**
- * Each target's maturity, as the synced release's guides state it, grouped by
- * whose infrastructure it runs on. A release that changes a provider's status
- * updates its `status` here; `fit.notYet` and the section's lede follow it.
+ * Each target's maturity, grouped by whose infrastructure it runs on, the
+ * hyperscalers last. The statuses are the maintainers' (December 2026): on-prem
+ * and OVHcloud are supported although the v0.8.0-beta.1 guides still call them
+ * previews. A change of status updates `status` here, and the section's lede,
+ * `release.note` and `llmsSummary` (src/lib/llms.ts) follow it.
  */
 export const targetGroups = [
   {
@@ -175,9 +177,9 @@ export const targetGroups = [
       {
         eyebrow: "On-prem",
         title: "Your K3s cluster",
-        text: "Namespaces of its own on a cluster you run: Pod Security restricted, your StorageClass and registry, SeaweedFS or your S3 store. Tested on a K3s lab; no high availability yet.",
+        text: "Namespaces of its own on a cluster you run: Pod Security restricted, your StorageClass and registry, SeaweedFS or your S3 store.",
         provider: "onprem",
-        status: { label: "Preview · K3s lab", tone: "preview" },
+        status: { label: "Supported · beta", tone: "supported" },
         guide: "/docs/guides/deploy-to-your-cluster/",
       },
     ],
@@ -196,9 +198,9 @@ export const targetGroups = [
       {
         eyebrow: "OVHcloud",
         title: "Managed Kubernetes and Object Storage",
-        text: "The same in-cluster platform on MKS. Live deploys pass in GRA11; analytics, governance and sign-in drills have not run on it yet.",
+        text: "The same in-cluster platform on MKS, with Terraform state in a versioned bucket of your own Object Storage.",
         provider: "ovhcloud",
-        status: { label: "Preview · live in GRA11", tone: "preview" },
+        status: { label: "Supported · beta", tone: "supported" },
         guide: "/docs/guides/cloud/deploy-to-ovhcloud/",
       },
     ],
@@ -207,20 +209,20 @@ export const targetGroups = [
     label: "Your hyperscaler account",
     targets: [
       {
+        eyebrow: "Azure",
+        title: "AKS and ACR",
+        text: "A subset of the platform modules on Azure Kubernetes Service, with the in-cluster catalog, database and storage.",
+        provider: "azure",
+        status: { label: "Supported · not retested recently", tone: "experimental" },
+        guide: "/docs/guides/cloud/deploy-to-azure/",
+      },
+      {
         eyebrow: "AWS",
         title: "EKS, S3, RDS, Glue",
         text: "A subset of the platform modules on managed services. Passes the end-to-end suite in a test account.",
         provider: "aws",
         status: { label: "Preview · test accounts", tone: "preview" },
         guide: "/docs/guides/cloud/deploy-to-aws/",
-      },
-      {
-        eyebrow: "Azure",
-        title: "AKS and ACR",
-        text: "A subset of the platform modules on Azure Kubernetes Service. Checked with terraform validate and plan, not yet deployed live.",
-        provider: "azure",
-        status: { label: "Preview · plan only", tone: "experimental" },
-        guide: "/docs/guides/cloud/deploy-to-azure/",
       },
     ],
   },
@@ -245,6 +247,5 @@ export const fit = {
     "Streaming workloads: v1 is batch-first",
     "Teams that want a fully managed SaaS",
     "A small team with no Kubernetes and no residency constraint: a managed warehouse is simpler",
-    "On-prem high availability: your own cluster is a preview, tested on a K3s lab",
   ],
 };

@@ -116,5 +116,5 @@ export const llmsTitle = "# OpenLakeForge";
 export const llmsSummary =
   "> OpenLakeForge is an open-source lakehouse platform defined as code: infrastructure, data contracts, " +
   "SQL models, pipelines, dashboards and CI live in one Git repository, deployed by the `olf` CLI on local " +
-  "Kubernetes (kind) and Scaleway, with your own K3s cluster (on-prem), OVHcloud, AWS and Azure in preview. The stack is Apache Iceberg, Apache Polaris, Trino, dlt, Floe, dbt, " +
+  "Kubernetes (kind), your own K3s cluster (on-prem), Scaleway, OVHcloud and Azure, with AWS in preview. The stack is Apache Iceberg, Apache Polaris, Trino, dlt, Floe, dbt, " +
   "Dagster, Superset and OpenMetadata.";
