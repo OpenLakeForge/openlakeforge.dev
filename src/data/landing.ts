@@ -140,13 +140,6 @@ export const targets = [
   { name: "AWS", logo: "aws.svg", provider: "aws", status: { label: "Preview", tone: "preview" }, guide: "/docs/guides/cloud/deploy-to-aws/" },
 ] as const;
 
-/** What a first local deploy needs, from the installation guide's Hardware section. Disk stays in the guide: its 100 GB is Full with two stages, mostly image copies, not the Slim Quickstart. */
-export const requirements = {
-  summary: "Docker with 4 CPUs and 16 GB of memory",
-  firstDeploy: "the first deploy takes several minutes while images download",
-  href: "/docs/guides/local-installation/#hardware",
-};
-
 export const fit = {
   yes: [
     "Teams whose data must stay in their own infrastructure or jurisdiction: sovereignty, residency or sector rules (public sector, health, finance)",
