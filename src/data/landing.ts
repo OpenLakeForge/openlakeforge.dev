@@ -137,95 +137,24 @@ export const presets = [
 ];
 
 /**
- * What stays yours wherever the platform runs, from the synced release's
- * deploy guides and its changelog. Each line must hold on the targets it names.
+ * The deployment targets, the hyperscalers last. The statuses are the
+ * maintainers' (December 2026): on-prem and OVHcloud are supported although
+ * the v0.8.0-beta.1 guides still call them previews. A change of status
+ * updates `status` here, and `release.note` and `llmsSummary`
+ * (src/lib/llms.ts) follow it.
+ *
+ * Logos in src/assets/logos/: kind.png from openlakeforge's
+ * docs/architecture/diagrams/src/overview/logos.json (kubernetes-sigs/kind);
+ * k3s, scaleway, azure and aws from devicon 2.18.0 (MIT, the *-original.svg
+ * files); ovhcloud from simple-icons 16.41.0 (CC0) in its brand colour #123F6D.
  */
-export const sovereignty = [
-  {
-    title: "Your data and its catalog",
-    text: "Iceberg tables in your buckets, Polaris, PostgreSQL and Trino in your cluster (Glue and RDS in your account on AWS). No OpenLakeForge service, account or control plane sits in between.",
-  },
-  {
-    title: "Your state and your images",
-    text: "Terraform state in a versioned bucket of your Object Storage on Scaleway and OVHcloud, or a Secret in your own cluster on-prem. The project image comes from a registry you name.",
-  },
-  {
-    title: "Your way out",
-    text: "Apache-2.0 code, open Iceberg tables any engine can read, and on your own cluster olf infra destroy removes only what OpenLakeForge created.",
-  },
-];
-
-/**
- * Each target's maturity, grouped by whose infrastructure it runs on, the
- * hyperscalers last. The statuses are the maintainers' (December 2026): on-prem
- * and OVHcloud are supported although the v0.8.0-beta.1 guides still call them
- * previews. A change of status updates `status` here, and the section's lede,
- * `release.note` and `llmsSummary` (src/lib/llms.ts) follow it.
- */
-export const targetGroups = [
-  {
-    label: "Your own infrastructure",
-    targets: [
-      {
-        eyebrow: "Local",
-        title: "kind on Docker",
-        text: "The whole platform on your machine. Plain HTTP on *.olf.localhost, no certificates.",
-        provider: "local",
-        status: { label: "Supported · beta", tone: "supported" },
-        guide: "/docs/guides/local-installation/",
-      },
-      {
-        eyebrow: "On-prem",
-        title: "Your K3s cluster",
-        text: "Namespaces of its own on a cluster you run: Pod Security restricted, your StorageClass and registry, SeaweedFS or your S3 store.",
-        provider: "onprem",
-        status: { label: "Supported · beta", tone: "supported" },
-        guide: "/docs/guides/deploy-to-your-cluster/",
-      },
-    ],
-  },
-  {
-    label: "A European cloud",
-    targets: [
-      {
-        eyebrow: "Scaleway",
-        title: "Kapsule and Object Storage",
-        text: "The in-cluster platform with ACME TLS, GitHub sign-in and default-deny network policies. Deploy, end-to-end suite and destroy pass with Slim on DEV.",
-        provider: "scaleway",
-        status: { label: "Supported · beta", tone: "supported" },
-        guide: "/docs/guides/cloud/deploy-to-scaleway/",
-      },
-      {
-        eyebrow: "OVHcloud",
-        title: "Managed Kubernetes and Object Storage",
-        text: "The same in-cluster platform on MKS, with Terraform state in a versioned bucket of your own Object Storage.",
-        provider: "ovhcloud",
-        status: { label: "Supported · beta", tone: "supported" },
-        guide: "/docs/guides/cloud/deploy-to-ovhcloud/",
-      },
-    ],
-  },
-  {
-    label: "Your hyperscaler account",
-    targets: [
-      {
-        eyebrow: "Azure",
-        title: "AKS and ACR",
-        text: "A subset of the platform modules on Azure Kubernetes Service, with the in-cluster catalog, database and storage.",
-        provider: "azure",
-        status: { label: "Supported · not retested recently", tone: "experimental" },
-        guide: "/docs/guides/cloud/deploy-to-azure/",
-      },
-      {
-        eyebrow: "AWS",
-        title: "EKS, S3, RDS, Glue",
-        text: "A subset of the platform modules on managed services. Passes the end-to-end suite in a test account.",
-        provider: "aws",
-        status: { label: "Preview · test accounts", tone: "preview" },
-        guide: "/docs/guides/cloud/deploy-to-aws/",
-      },
-    ],
-  },
+export const targets = [
+  { name: "Local (kind)", logo: "kind.png", provider: "local", status: { label: "Supported", tone: "supported" }, guide: "/docs/guides/local-installation/" },
+  { name: "K3s (on-prem)", logo: "k3s.svg", provider: "onprem", status: { label: "Supported", tone: "supported" }, guide: "/docs/guides/deploy-to-your-cluster/" },
+  { name: "Scaleway", logo: "scaleway.svg", provider: "scaleway", status: { label: "Supported", tone: "supported" }, guide: "/docs/guides/cloud/deploy-to-scaleway/" },
+  { name: "OVHcloud", logo: "ovhcloud.svg", provider: "ovhcloud", status: { label: "Supported", tone: "supported" }, guide: "/docs/guides/cloud/deploy-to-ovhcloud/" },
+  { name: "Azure", logo: "azure.svg", provider: "azure", status: { label: "Supported · not retested", tone: "experimental" }, guide: "/docs/guides/cloud/deploy-to-azure/" },
+  { name: "AWS", logo: "aws.svg", provider: "aws", status: { label: "Preview", tone: "preview" }, guide: "/docs/guides/cloud/deploy-to-aws/" },
 ] as const;
 
 /** What a first local deploy needs, from the installation guide's Hardware section. Disk stays in the guide: its 100 GB is Full with two stages, mostly image copies, not the Slim Quickstart. */
