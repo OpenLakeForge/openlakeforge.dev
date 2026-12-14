@@ -60,5 +60,5 @@ from a clean checkout of `main`: `npm ci && npm run build && npx wrangler deploy
 after `npx wrangler login`.
 
 **Status:** the presentation page and the docs sync are built. The docs come
-from the openlakeforge `v0.7.5-beta.1` tag (`docs.lock`), the Floe docs from the floe `v1.1.0` tag (`floe.lock`). See
+from the openlakeforge `v0.8.0-beta.1` tag (`docs.lock`), the Floe docs from the floe `v1.3.0` tag (`floe.lock`). See
 [PLAN.md](PLAN.md).
