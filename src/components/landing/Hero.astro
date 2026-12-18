@@ -146,7 +146,7 @@ const clipboard = installCommands.map((c) => c.command).join("\n");
       canvas.height = pond.canvasHeight;
       image = ctx.createImageData(Math.max(canvas.width, 1), Math.max(canvas.height, 1));
       packedHeights = new Uint8Array(pond.cols * pond.rows);
-      wavesCleared = true;
+      clearWake();
     }
     if (visible && surface) {
       surface.draw(performance.now() / 1000);
