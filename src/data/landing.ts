@@ -31,11 +31,12 @@ export const installCommands = [
 ];
 
 /**
- * The open-source data-engineering tools of the platform, from the v0.8.0
- * component catalog. The logos are in src/assets/logos/: polars from
+ * The open-source tools of the platform, from the v0.8.0 component catalog:
+ * the data tools first, then the services under them (two rows of eight). The logos are in src/assets/logos/: polars from
  * simple-icons 16.41.0 (CC0, brand colour); iceberg is the mark cropped from
  * Apache's official Iceberg-logo.svg; seaweedfs from openlakeforge's
- * docs/architecture/diagrams/src/overview/logos.json; ossie is the official
+ * docs/architecture/diagrams/src/overview/logos.json; postgresql, dex, traefik and
+ * kubernetes from the same logos.json, fluentbit from simple-icons; ossie is the official
  * kangaroo mark, traced from the PNG the maintainer supplied.
  */
 export const components = [
@@ -50,6 +51,11 @@ export const components = [
   { key: "openmetadata", name: "OpenMetadata", file: "openmetadata.svg" },
   { key: "ossie", name: "Ossie", file: "ossie.svg" },
   { key: "superset", name: "Superset", file: "superset.png" },
+  { key: "postgresql", name: "PostgreSQL", file: "postgresql.svg" },
+  { key: "dex", name: "Dex", file: "dex.svg" },
+  { key: "traefik", name: "Traefik", file: "traefik.svg" },
+  { key: "fluentbit", name: "Fluent Bit", file: "fluentbit.svg" },
+  { key: "k8s", name: "Kubernetes", file: "k8s.svg" },
 ];
 
 export const layers = [
