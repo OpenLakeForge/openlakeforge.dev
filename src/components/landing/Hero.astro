@@ -81,6 +81,7 @@ const clipboard = installCommands.map((c) => c.command).join("\n");
   const canvas = hero.querySelector<HTMLCanvasElement>("[data-wake]")!;
   const ctx = canvas.getContext("2d")!;
   const surface = createWaterSurface(surfaceCanvas);
+  if (!surface) hero.toggleAttribute("data-no-surface", true);
   const motion = matchMedia("(prefers-reduced-motion: no-preference)");
   const hoverPointer = matchMedia("(hover: hover)");
   // Panels the water runs under: cut out where one lies so ripples never
@@ -333,7 +334,7 @@ const clipboard = installCommands.map((c) => c.command).join("\n");
      motion, on a low-end device (.still-water) or without JavaScript, the
      SVG's still depth contours stay visible. */
   @media (prefers-reduced-motion: no-preference) {
-    :global(html.live-water:not(.still-water)) .contours { visibility: hidden; }
+    :global(html.live-water:not(.still-water)) .hero:not([data-no-surface]) .contours { visibility: hidden; }
   }
   .content {
     position: relative;
