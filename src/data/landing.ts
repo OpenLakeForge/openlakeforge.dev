@@ -31,19 +31,16 @@ export const installCommands = [
 ];
 
 /**
- * Every open-source tool the platform ships or drives, from the v0.8.0
- * component catalog (release/component-catalog.yaml). The logos are in
- * src/assets/logos/; their sources are in the comment above `targets`, plus:
- * polars, fluentbit, opensearch and prometheus from simple-icons 16.41.0
- * (CC0, brand colours); iceberg is the mark cropped from Apache's official
- * Iceberg-logo.svg; dex, helm, oauth2proxy, certmanager and seaweedfs come
- * from openlakeforge's docs/architecture/diagrams/src/overview/logos.json;
- * ossie has no published logo yet, so it is a neutral mark.
+ * The open-source data-engineering tools of the platform, from the v0.8.0
+ * component catalog. The logos are in src/assets/logos/: polars from
+ * simple-icons 16.41.0 (CC0, brand colour); iceberg is the mark cropped from
+ * Apache's official Iceberg-logo.svg; seaweedfs from openlakeforge's
+ * docs/architecture/diagrams/src/overview/logos.json; ossie is the official
+ * kangaroo mark, traced from the PNG the maintainer supplied.
  */
 export const components = [
   { key: "dlt", name: "dlt", file: "dlt.png" },
   { key: "polars", name: "Polars", file: "polars.svg" },
-  { key: "floe", name: "Floe", file: "floe.png" },
   { key: "iceberg", name: "Iceberg", file: "iceberg.svg" },
   { key: "polaris", name: "Polaris", file: "polaris.png" },
   { key: "seaweedfs", name: "SeaweedFS", file: "seaweedfs.png" },
@@ -53,19 +50,6 @@ export const components = [
   { key: "openmetadata", name: "OpenMetadata", file: "openmetadata.svg" },
   { key: "ossie", name: "Ossie", file: "ossie.svg" },
   { key: "superset", name: "Superset", file: "superset.png" },
-  { key: "opensearch", name: "OpenSearch", file: "opensearch.svg" },
-  { key: "postgresql", name: "PostgreSQL", file: "postgresql.svg" },
-  { key: "dex", name: "Dex", file: "dex.svg" },
-  { key: "oauth2proxy", name: "OAuth2 Proxy", file: "oauth2proxy.svg" },
-  { key: "traefik", name: "Traefik", file: "traefik.svg" },
-  { key: "certmanager", name: "cert-manager", file: "certmanager.png" },
-  { key: "fluentbit", name: "Fluent Bit", file: "fluentbit.svg" },
-  { key: "prometheus", name: "Prometheus", file: "prometheus.svg" },
-  { key: "k8s", name: "Kubernetes", file: "k8s.svg" },
-  { key: "k3s", name: "K3s", file: "k3s.svg" },
-  { key: "kind", name: "kind", file: "kind.png" },
-  { key: "helm", name: "Helm", file: "helm.svg" },
-  { key: "terraform", name: "Terraform", file: "terraform.svg" },
 ];
 
 export const layers = [
