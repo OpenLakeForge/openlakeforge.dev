@@ -21,25 +21,40 @@ export const sections = [
 ].map((s, i) => ({ ...s, depth: `${String(i * 10).padStart(2, "0")} m` }));
 
 /** The latest release, shown in the announcement bar. */
-export const release = { version: "0.8.0-beta.1", note: "Your own K3s cluster, Scaleway and OVHcloud are supported, next to local." };
+export const release = { version: "0.8.0", note: "A stable release: your own K3s cluster, Scaleway and OVHcloud are supported, next to local." };
 
 /** The README Quickstart. Phase 3 reads these from the synced README instead. */
 export const installCommands = [
-  { command: 'uv tool install "openlakeforge==0.8.0b1" --python 3.12', comment: "" },
+  { command: 'uv tool install "openlakeforge==0.8.0" --python 3.12', comment: "" },
   { command: "olf init", comment: "openlakeforge.yaml + lakehouse_code/" },
   { command: "olf infra deploy", comment: "kind cluster + the whole platform" },
 ];
 
+/**
+ * The open-source tools of the platform, from the v0.8.0 component catalog:
+ * the data tools first, then the services under them (two rows of eight). The logos are in src/assets/logos/: polars from
+ * simple-icons 16.41.0 (CC0, brand colour); iceberg is the mark cropped from
+ * Apache's official Iceberg-logo.svg; seaweedfs from openlakeforge's
+ * docs/architecture/diagrams/src/overview/logos.json; postgresql, dex, traefik and
+ * kubernetes from the same logos.json, fluentbit from simple-icons; ossie is the official
+ * kangaroo mark, traced from the PNG the maintainer supplied.
+ */
 export const components = [
   { key: "dlt", name: "dlt", file: "dlt.png" },
-  { key: "floe", name: "Floe", file: "floe.png" },
-  { key: "iceberg", name: "Iceberg", file: "iceberg.png" },
+  { key: "polars", name: "Polars", file: "polars.svg" },
+  { key: "iceberg", name: "Iceberg", file: "iceberg.svg" },
   { key: "polaris", name: "Polaris", file: "polaris.png" },
-  { key: "dbt", name: "dbt", file: "dbt.png" },
+  { key: "seaweedfs", name: "SeaweedFS", file: "seaweedfs.png" },
   { key: "trino", name: "Trino", file: "trino.svg" },
+  { key: "dbt", name: "dbt", file: "dbt.png" },
   { key: "dagster", name: "Dagster", file: "dagster.svg" },
   { key: "openmetadata", name: "OpenMetadata", file: "openmetadata.svg" },
+  { key: "ossie", name: "Ossie", file: "ossie.svg" },
   { key: "superset", name: "Superset", file: "superset.png" },
+  { key: "postgresql", name: "PostgreSQL", file: "postgresql.svg" },
+  { key: "dex", name: "Dex", file: "dex.svg" },
+  { key: "traefik", name: "Traefik", file: "traefik.svg" },
+  { key: "fluentbit", name: "Fluent Bit", file: "fluentbit.svg" },
   { key: "k8s", name: "Kubernetes", file: "k8s.svg" },
 ];
 
@@ -54,7 +69,7 @@ export const reasons = [
   { icon: "users", title: "Run by one data team", text: "Assembled, pinned and tested. No platform team needed to start." },
   { icon: "blocks", title: "Start with the core", text: "Run the data path alone. Add governance and dashboards later." },
   { icon: "move", title: "Built to move", text: "The same project on your laptop, your cluster or your cloud." },
-  { icon: "mountain-snow", title: "Apache Iceberg", text: "Open tables, independent of the engines that read them." },
+  { icon: "iceberg", title: "Apache Iceberg", text: "Open tables, independent of the engines that read them." },
   { icon: "package-check", title: "Infrastructure included", text: "Kubernetes, Terraform and Helm ship pinned with the platform." },
 ];
 
@@ -122,7 +137,7 @@ export const presets = [
 /**
  * The deployment targets, the hyperscalers last. The statuses are the
  * maintainers' (December 2026): on-prem and OVHcloud are supported although
- * the v0.8.0-beta.1 guides still call them previews. A change of status
+ * the v0.8.0-beta.1 guides still called them previews. A change of status
  * updates `status` here, and `release.note` and `llmsSummary`
  * (src/lib/llms.ts) follow it.
  *
@@ -136,7 +151,7 @@ export const targets = [
   { name: "K3s (on-prem)", logo: "k3s.svg", provider: "onprem", status: { label: "Supported", tone: "supported" }, guide: "/docs/guides/deploy-to-your-cluster/" },
   { name: "Scaleway", logo: "scaleway.svg", provider: "scaleway", status: { label: "Supported", tone: "supported" }, guide: "/docs/guides/cloud/deploy-to-scaleway/" },
   { name: "OVHcloud", logo: "ovhcloud.svg", provider: "ovhcloud", status: { label: "Supported", tone: "supported" }, guide: "/docs/guides/cloud/deploy-to-ovhcloud/" },
-  { name: "Azure", logo: "azure.svg", provider: "azure", status: { label: "Supported · not retested", tone: "experimental" }, guide: "/docs/guides/cloud/deploy-to-azure/" },
+  { name: "Azure", logo: "azure.svg", provider: "azure", status: { label: "Preview", tone: "preview" }, guide: "/docs/guides/cloud/deploy-to-azure/" },
   { name: "AWS", logo: "aws.svg", provider: "aws", status: { label: "Preview", tone: "preview" }, guide: "/docs/guides/cloud/deploy-to-aws/" },
 ] as const;
 

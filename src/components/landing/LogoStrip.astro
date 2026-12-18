@@ -27,7 +27,7 @@ const logo = (file: string) => files[`../../assets/logos/${file}`];
   /* Equal columns, so a long name (OpenMetadata) does not widen its gap. */
   ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, 6.5rem);
+    grid-template-columns: repeat(8, 6.5rem);
     justify-content: center;
     gap: var(--olf-space-6) var(--olf-space-2);
     width: 100%;
@@ -48,6 +48,9 @@ const logo = (file: string) => files[`../../assets/logos/${file}`];
   /* The logo files are cropped to their edges: a box smaller than the tile keeps them off its border. */
   .tile img { width: 2.5rem; height: 2.5rem; object-fit: contain; }
   .name { font-size: var(--olf-text-small); color: var(--olf-text-secondary); }
+  @media (max-width: 62rem) {
+    ul { grid-template-columns: repeat(auto-fit, 6.5rem); }
+  }
   @media (max-width: 48rem) {
     ul { grid-template-columns: repeat(auto-fit, 5.5rem); gap: var(--olf-space-5) var(--olf-space-1); }
     .tile { width: 3.5rem; height: 3.5rem; }
