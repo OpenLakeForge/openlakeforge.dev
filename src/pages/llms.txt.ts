@@ -27,6 +27,7 @@ export const GET: APIRoute = async ({ site }) => {
     lines.push("", "## JSON Schemas", "", "The schemas `olf` validates a project's files against.", "");
     for (const { file, title } of schemaFiles) lines.push(`- [${title}](${link(schemaHref(file))}): \`${file}\``);
   }
+  lines.push("", "## Comparison", "", `- [Open-source Databricks alternative on Scaleway and OVHcloud](${link(markdownHref("databricks-alternative"))}): what OpenLakeForge replaces, what it does not, its cost, and how it compares with Stackable, OKDP and Ilum`);
   const log = await changelog();
   lines.push("", "## Optional", "");
   if (log) lines.push(`- [Changelog](${link(markdownHref(log.id))}): the release notes of every version`);

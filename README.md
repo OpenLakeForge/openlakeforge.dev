@@ -30,6 +30,8 @@ npm run preview   # serve dist/
 
 - `/` is the presentation page (`src/pages/index.astro`, copy in `src/data/landing.ts`).
 - `/docs/` is the OpenLakeForge documentation, `/floe/` the Floe documentation, both synced.
+- `/databricks-alternative/` compares the platform with Databricks and similar projects (`src/content/docs/databricks-alternative.md`).
+  Its prices, versions and claims about other products are dated: check them again at each release.
 - `/style-guide/` shows every documentation element in the theme.
 - `/llms.txt`, `/llms-full.txt`, `/llms-small.txt` and `/<docs page>.md` serve the
   synced docs of OpenLakeForge and Floe as Markdown for AI agents (`src/lib/llms.ts`).
