@@ -17,6 +17,7 @@ import { fit } from "../../data/landing";
       <ul>{fit.notYet.map((item) => <li class="no">{item}</li>)}</ul>
     </article>
   </div>
+  <p class="more"><a href="/databricks-alternative/">Compare it with Databricks, Stackable, OKDP and Ilum <span aria-hidden="true">→</span></a></p>
 </section>
 
 <style>
@@ -26,4 +27,5 @@ import { fit } from "../../data/landing";
   li::before { font-weight: 600; }
   .yes::before { content: "✓"; color: var(--olf-success); }
   .no::before { content: "—"; color: var(--olf-warning); }
+  .more { margin: var(--olf-space-6) 0 0; }
 </style>

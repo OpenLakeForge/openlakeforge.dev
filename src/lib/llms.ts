@@ -37,8 +37,8 @@ export type Base = "docs" | "floe";
 
 const inBase = (id: string, base: Base) => id === base || id.startsWith(`${base}/`);
 
-/** Pages served as Markdown: the synced docs of both sections and the changelog, not the style guide. */
-export const isAgentPage = (id: string) => inBase(id, "docs") || inBase(id, "floe") || id === "changelog";
+/** Pages served as Markdown: the synced docs of both sections, the changelog and the Databricks comparison, not the style guide. */
+export const isAgentPage = (id: string) => inBase(id, "docs") || inBase(id, "floe") || id === "changelog" || id === "databricks-alternative";
 
 export const isDecisionRecord = (id: string) => id === "docs/adr" || id.startsWith("docs/adr/");
 
